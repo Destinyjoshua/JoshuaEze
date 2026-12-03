@@ -7,6 +7,7 @@ import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { notFound } from "next/navigation";
 import XThreadCTA from "@/components/XThreadCTA";
 import TwitterWidgets from "@/components/TwitterWidgets";
+import { socialImage } from "@/lib/social-image";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -26,7 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const url = `https://www.joshuaeze.com/blog/${post.slug}`;
-  const image = post.image || "/images/JoshuaEze.JPG";
+  const image = post.image
+    ? {
+        url: post.image.startsWith("http")
+          ? post.image
+          : `https://www.joshuaeze.com${post.image}`,
+      }
+    : socialImage;
 
   return {
     title: `${post.title} • Joshua Eze`,
@@ -41,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       publishedTime: post.date,
       authors: ["Joshua Eze"],
-      images: [{ url: image }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
@@ -60,7 +67,7 @@ export default async function BlogPost({ params }: Props) {
     notFound();
   }
 
-  const coverImage = post.image || "/images/JoshuaEze.JPG";
+  const coverImage = post.image || socialImage.url;
   const coverImageUrl = coverImage.startsWith("http")
     ? coverImage
     : `https://www.joshuaeze.com${coverImage}`;
