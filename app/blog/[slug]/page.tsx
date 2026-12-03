@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Post not found" };
   }
 
-  const url = `https://joshuaeze.com/blog/${post.slug}`;
+  const url = `https://www.joshuaeze.com/blog/${post.slug}`;
   const image = post.image || "/images/JoshuaEze.JPG";
 
   return {
@@ -63,7 +63,7 @@ export default async function BlogPost({ params }: Props) {
   const coverImage = post.image || "/images/JoshuaEze.JPG";
   const coverImageUrl = coverImage.startsWith("http")
     ? coverImage
-    : `https://joshuaeze.com${coverImage}`;
+    : `https://www.joshuaeze.com${coverImage}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -74,14 +74,14 @@ export default async function BlogPost({ params }: Props) {
     author: {
       "@type": "Person",
       name: "Joshua Eze",
-      url: "https://joshuaeze.com",
+      url: "https://www.joshuaeze.com",
     },
     publisher: {
       "@type": "Person",
       name: "Joshua Eze",
-      url: "https://joshuaeze.com",
+      url: "https://www.joshuaeze.com",
     },
-    mainEntityOfPage: `https://joshuaeze.com/blog/${post.slug}`,
+    mainEntityOfPage: `https://www.joshuaeze.com/blog/${post.slug}`,
     image: coverImageUrl,
   };
 
