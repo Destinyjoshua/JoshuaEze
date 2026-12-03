@@ -4,11 +4,14 @@ date: "2026-12-03"
 excerpt: "I built Tendawell because finding trustworthy care for a loved one in Nigeria is still too hard, especially from far away. This is why, and how you can use it."
 category: "Personal Journey"
 readTime: "6 min"
+ogImage: "https://www.joshuaeze.com/blog/joshua-eze-tendawell-quote-square.jpg"
 ---
 
 I'm Joshua Eze. I'm Nigerian, and I now live in Wrexham, where I work as a carer. On 23 November 2026 I launched [Tendawell](https://tendawell.com) to help families find home care, nurses and care homes across Nigeria.
 
 I built it because finding trustworthy care for a loved one in Nigeria is still too hard, especially from far away. I wanted a clear place to start, honest information, and a real person to talk to.
+
+![Joshua Eze, founder of Tendawell: Every family deserves to find care they can trust, wherever they live.](/blog/joshua-eze-tendawell-quote.webp)
 
 ## What care work has taught me
 

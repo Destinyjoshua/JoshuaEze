@@ -27,11 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const url = `https://www.joshuaeze.com/blog/${post.slug}`;
-  const image = post.image
+  const shareImage = post.ogImage || post.image;
+  const image = shareImage
     ? {
-        url: post.image.startsWith("http")
-          ? post.image
-          : `https://www.joshuaeze.com${post.image}`,
+        url: shareImage.startsWith("http")
+          ? shareImage
+          : `https://www.joshuaeze.com${shareImage}`,
       }
     : socialImage;
 
@@ -67,10 +68,10 @@ export default async function BlogPost({ params }: Props) {
     notFound();
   }
 
-  const coverImage = post.image || socialImage.url;
-  const coverImageUrl = coverImage.startsWith("http")
-    ? coverImage
-    : `https://www.joshuaeze.com${coverImage}`;
+  const shareImage = post.ogImage || post.image || socialImage.url;
+  const coverImageUrl = shareImage.startsWith("http")
+    ? shareImage
+    : `https://www.joshuaeze.com${shareImage}`;
 
   const jsonLd = {
     "@context": "https://schema.org",

@@ -10,6 +10,7 @@ export type Post = {
   category: string;
   readTime: string;
   image?: string;
+  ogImage?: string;
   xThreadUrl?: string;
   content: string;
 };
@@ -36,6 +37,7 @@ function parsePost(fileName: string, fileContents: string): Post {
     category: data.category || data.pillar || "Business Strategy",
     readTime: data.readTime || data.readingTime || "5 min",
     image: data.image || undefined,
+    ogImage: data.ogImage || undefined,
     xThreadUrl: data.xThreadUrl || undefined,
     content,
   };
