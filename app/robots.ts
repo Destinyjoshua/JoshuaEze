@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://joshuaeze.com/sitemap.xml",
-    host: "https://joshuaeze.com",
+    sitemap: "https://www.joshuaeze.com/sitemap.xml",
+    host: "https://www.joshuaeze.com",
   };
 }

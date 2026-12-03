@@ -22,19 +22,19 @@ export const metadata: Metadata = {
     template: "%s | Joshua Eze",
   },
   description:
-    "MBA-qualified business strategist helping Africans think bigger about business, money, and building from nothing. Honest. Direct. Practical.",
-  metadataBase: new URL("https://joshuaeze.com"),
+    "MSc-qualified business strategist helping Africans think bigger about business, money, and building from nothing. Honest. Direct. Practical.",
+  metadataBase: new URL("https://www.joshuaeze.com"),
   icons: {
     icon: "/favicon.ico",
   },
   alternates: {
-    canonical: "https://joshuaeze.com",
+    canonical: "https://www.joshuaeze.com",
   },
   openGraph: {
     title: "Joshua Eze • Business Strategist",
     description:
-      "MBA-qualified business strategist helping Africans think bigger about business, money, and building from nothing.",
-    url: "https://joshuaeze.com",
+      "MSc-qualified business strategist helping Africans think bigger about business, money, and building from nothing.",
+    url: "https://www.joshuaeze.com",
     siteName: "Joshua Eze",
     locale: "en_GB",
     type: "website",

@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   description:
     "Frameworks and honest reflections on business strategy, African contexts, and building under real constraints.",
   alternates: {
-    canonical: "https://joshuaeze.com/blog",
+    canonical: "https://www.joshuaeze.com/blog",
   },
   openGraph: {
     title: "Writing • Joshua Eze",
     description:
       "Frameworks and honest reflections on business strategy, African contexts, and building under real constraints.",
-    url: "https://joshuaeze.com/blog",
+    url: "https://www.joshuaeze.com/blog",
   },
 };
 

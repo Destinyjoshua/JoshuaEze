@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 
-const siteUrl = "https://joshuaeze.com";
+const siteUrl = "https://www.joshuaeze.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
