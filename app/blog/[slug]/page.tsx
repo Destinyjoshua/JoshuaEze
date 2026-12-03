@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -6,6 +7,7 @@ import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { notFound } from "next/navigation";
 import XThreadCTA from "@/components/XThreadCTA";
 import TwitterWidgets from "@/components/TwitterWidgets";
+import { socialImage } from "@/lib/social-image";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -16,6 +18,48 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+
+  if (!post) {
+    return { title: "Post not found" };
+  }
+
+  const url = `https://www.joshuaeze.com/blog/${post.slug}`;
+  const shareImage = post.ogImage || post.image;
+  const image = shareImage
+    ? {
+        url: shareImage.startsWith("http")
+          ? shareImage
+          : `https://www.joshuaeze.com${shareImage}`,
+      }
+    : socialImage;
+
+  return {
+    title: `${post.title} • Joshua Eze`,
+    description: post.excerpt,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      url,
+      publishedTime: post.date,
+      authors: ["Joshua Eze"],
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [image],
+    },
+  };
+}
+
 export default async function BlogPost({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -24,8 +68,37 @@ export default async function BlogPost({ params }: Props) {
     notFound();
   }
 
+  const shareImage = post.ogImage || post.image || socialImage.url;
+  const coverImageUrl = shareImage.startsWith("http")
+    ? shareImage
+    : `https://www.joshuaeze.com${shareImage}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: {
+      "@type": "Person",
+      name: "Joshua Eze",
+      url: "https://www.joshuaeze.com",
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Joshua Eze",
+      url: "https://www.joshuaeze.com",
+    },
+    mainEntityOfPage: `https://www.joshuaeze.com/blog/${post.slug}`,
+    image: coverImageUrl,
+  };
+
   return (
     <article className="pt-28 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <TwitterWidgets />
       <div className="max-w-3xl mx-auto px-8">
         <div className="mb-8">
@@ -48,6 +121,17 @@ export default async function BlogPost({ params }: Props) {
         </div>
 
         <h1 className="section-header tracking-tighter text-white mb-6">{post.title}</h1>
+
+        {post.image && (
+          <div className="mb-8 overflow-hidden rounded-3xl border border-white/10 bg-[#111]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.image}
+              alt={post.title}
+              className="w-full h-auto object-cover max-h-[480px]"
+            />
+          </div>
+        )}
 
         {post.xThreadUrl && <XThreadCTA url={post.xThreadUrl} variant="top" />}
 

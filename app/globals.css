@@ -125,6 +125,15 @@ body {
   text-underline-offset: 2px;
 }
 
+.prose img {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 2rem auto;
+  border-radius: 1.25rem;
+}
+
 .article-meta {
   font-size: 0.75rem;
   color: #666;

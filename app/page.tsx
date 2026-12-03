@@ -6,16 +6,37 @@ import ContactForm from "@/components/ContactForm";
 export default function Home() {
   // Force new Vercel deployment with clean Next.js settings
   const posts = getAllPosts().slice(0, 4); // Featured on home
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Joshua Eze",
+    url: "https://www.joshuaeze.com",
+    jobTitle: "Founder, Tendawell",
+    worksFor: {
+      "@type": "Organization",
+      name: "Tendawell",
+      url: "https://tendawell.com",
+    },
+    sameAs: [
+      "https://www.linkedin.com/in/mrjoshuaeze",
+      "https://x.com/MrJoshuaEze",
+      "https://tendawell.com",
+    ],
+  };
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       {/* Hero Section */}
       <header className="pt-20 pb-16 md:pt-24 md:pb-20 border-b border-white/10">
         <div className="max-w-screen-2xl mx-auto px-8">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-white/5 border border-white/10 mb-6">
               <div className="w-2 h-2 bg-[#c9a84c] rounded-full"></div>
-              <span className="text-xs font-medium tracking-[1px] text-[#c9a84c]">MBA • NIGERIAN • BUILDING IN THE UK</span>
+              <span className="text-xs font-medium tracking-[1px] text-[#c9a84c]">MSc • NIGERIAN • BUILDING IN THE UK</span>
             </div>
 
             {/* Photo + Name - close together as requested */}
@@ -37,9 +58,13 @@ export default function Home() {
               I help Africans think bigger<br />about business, money,<br />and building from nothing.
             </p>
 
-            <p className="max-w-xl text-lg text-[#a3a3a3] mb-9 leading-relaxed">
-              MBA-qualified business strategist. Nigerian. Based in Wrexham, Wales on a visa. 
+            <p className="max-w-xl text-lg text-[#a3a3a3] mb-4 leading-relaxed">
+              MSc-qualified business strategist. Nigerian. Based in Wrexham, Wales on a visa. 
               I speak directly from real experience — no fluff, no recycled advice.
+            </p>
+
+            <p className="text-base font-medium text-white mb-9">
+              Founder of <a href="https://tendawell.com" target="_blank" rel="noopener noreferrer" className="text-[#c9a84c] hover:underline">Tendawell</a>
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -84,7 +109,7 @@ export default function Home() {
               </div>
               
               <ul className="mt-6 space-y-3 text-sm">
-                <li className="flex gap-x-3"><span className="text-[#c9a84c] mt-1">→</span> <span>MBA-qualified business thinker</span></li>
+                <li className="flex gap-x-3"><span className="text-[#c9a84c] mt-1">→</span> <span>MSc-qualified business thinker</span></li>
                 <li className="flex gap-x-3"><span className="text-[#c9a84c] mt-1">→</span> <span>Nigerian identity and cultural context</span></li>
                 <li className="flex gap-x-3"><span className="text-[#c9a84c] mt-1">→</span> <span>Building in the UK on a visa — real constraints, real results</span></li>
                 <li className="flex gap-x-3"><span className="text-[#c9a84c] mt-1">→</span> <span>Lived experience designing and running actual businesses</span></li>
@@ -117,6 +142,16 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <a
+              href="https://tendawell.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-card mt-6 block bg-[#111] border border-white/10 hover:border-[#c9a84c]/40 rounded-3xl p-8 transition-colors"
+            >
+              <h3 className="font-semibold text-xl tracking-tight text-white">Tendawell</h3>
+              <p className="mt-3 text-sm text-[#a3a3a3]">A home care directory and matching service for Nigeria and the Nigerian diaspora.</p>
+              <span className="mt-4 inline-block text-sm text-[#c9a84c]">tendawell.com →</span>
+            </a>
           </div>
         </div>
       </section>
@@ -168,6 +203,16 @@ export default function Home() {
               href={`/blog/${post.slug}`}
               className="project-card group cursor-pointer bg-[#111] border border-white/10 rounded-3xl overflow-hidden flex flex-col hover:border-[#c9a84c]/40 transition-colors"
             >
+              {post.image && (
+                <div className="aspect-[16/10] overflow-hidden bg-[#0a0a0a]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                </div>
+              )}
               <div className="p-6 flex-1">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs px-3 py-1 bg-white/5 rounded-2xl text-[#c9a84c]">{post.category.split(" + ")[0].toUpperCase()}</span>
@@ -191,7 +236,7 @@ export default function Home() {
         
         <div className="max-w-3xl space-y-10">
           {[
-            { icon: "🎓", title: "MBA in Business Strategy", sub: "Formal education + real-world application", body: "Learned the frameworks. Then spent years learning which ones survive contact with African markets." },
+            { icon: "🎓", title: "MSc in International Business Management (Merit), Wrexham University", sub: "Formal education + real-world application", body: "Learned the frameworks. Then spent years learning which ones survive contact with African markets." },
             { icon: "💼", title: "Built and ran real businesses", sub: "Products, services, and operations — from the ground up", body: "Designed, launched, and scaled multiple ventures. Failed some. Learned from all of them. This is where the honesty comes from." },
             { icon: "✈️", title: "Moved to the UK on a Visa", sub: "Wrexham, Wales — new chapter, same mission", body: "Building in a new environment with new constraints. Documenting the process publicly so others can learn from it." },
             { icon: "📢", title: "Building in public as a business strategist", sub: "X-first personal brand focused on honest African business strategy", body: "Now helping ambitious Africans cut through the noise with sharp, practical, context-aware thinking." },
