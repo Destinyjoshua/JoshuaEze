@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "@/lib/social-image";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -12,6 +13,10 @@ export const metadata: Metadata = {
     description:
       "Frameworks and honest reflections on business strategy, African contexts, and building under real constraints.",
     url: "https://www.joshuaeze.com/blog",
+    images: [socialImage],
+  },
+  twitter: {
+    images: [socialImage],
   },
 };
 

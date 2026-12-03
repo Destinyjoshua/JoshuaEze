@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/Navbar";
+import { socialImage } from "@/lib/social-image";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,13 +39,13 @@ export const metadata: Metadata = {
     siteName: "Joshua Eze",
     locale: "en_GB",
     type: "website",
-    images: [{ url: "/images/JoshuaEze.JPG" }],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     site: "@mrjoshuaeze",
     creator: "@mrjoshuaeze",
-    images: ["/images/JoshuaEze.JPG"],
+    images: [socialImage],
   },
   robots: {
     index: true,
